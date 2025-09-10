@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seaside Fresh Fisheries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-teal: #1A3C34;
+            --light-teal: #2D6B5D;
+            --coral: #FF6F61;
+            --cream: #FFF8E1;
+            --sand: #F5E6D3;
+            --ocean-blue: #2F80ED;
+            --wave-blue: #89C4F4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--wave-blue) 0%, var(--ocean-blue) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--dark-teal);
+            padding: 20px;
+        }
+        
+        .poster {
+            width: 1000px;
+            max-width: 100%;
+            background-color: var(--cream);
+            border: 8px solid var(--dark-teal);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wave-pattern {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%231A3C34" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,160C384,139,480,117,576,122.7C672,128,768,160,864,170.7C960,181,1056,171,1152,165.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom right;
+            background-size: contain;
+            opacity: 0.7;
+            z-index: 0;
+        }
+        
+        .fish-decoration {
+            position: absolute;
+            top: 50px;
+            left: 30px;
+            font-size: 40px;
+            transform: scaleX(-1);
+            color: var(--light-teal);
+            opacity: 0.7;
+            z-index: 0;
+        }
+        
+        .header {
+            position: relative;
+            margin-bottom: 30px;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            color: var(--dark-teal);
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+        }
+        
+        .tagline {
+            font-size: 22px;
+            color: var(--coral);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .divider {
+            height: 4px;
+            width: 100px;
+            background: linear-gradient(to right, var(--coral), var(--light-teal));
+            margin: 0 auto 30px auto;
+            border-radius: 2px;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .fish-types h2, .prices h2, .contact h2 {
+            color: var(--light-teal);
+            font-size: 28px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .fish-types p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        .fish-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .fish-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .fish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .fish-image {
+            width: 100%;
+            height: 150px;
+            background-color: var(--wave-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .fish-name {
+            padding: 10px;
+            font-weight: 600;
+            background: var(--dark-teal);
+            color: white;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        li {
+            margin: 15px 0;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: linear-gradient(to right, rgba(45, 107, 93, 0.1), transparent);
+            border-radius: 8px;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--coral);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+        
+        .icon {
+            color: var(--light-teal);
+            font-size: 24px;
+            width: 30px;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--coral);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: var(--dark-teal);
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .fish-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 40px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="wave-pattern"></div>
+        <div class="fish-decoration"><i class="fas fa-fish"></i></div>
+        
+        <div class="header">
+            <h1>Teries Kitchen</h1>
+            <div class="tagline">The Ocean's Finest, Delivered Daily</div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="section fish-types">
+            <h2><i class="fas fa-water"></i> Our Fresh Catch</h2>
+            <p>We pride ourselves on offering the highest quality seafood, sustainably sourced and delivered daily to ensure maximum freshness and flavor.</p>
+            
+            <div class="fish-gallery">
+                <div class="fish-card">
+                    <div class="fish-image">Mackerel</div>
+                    <div class="fish-name">Mackerel</div>
+                </div>
+                <div class="fish-card">
+                    <div class="fish-image">Snapper</div>
+                    <div class="fish-name">Snapper</div>
+                </div>
+                <div class="fish-card">
+                    <div class="fish-image">Halibut</div>
+                    <div class="fish-name">Halibut</div>
+                </div>
+                <div class="fish-card">
+                    <div class="fish-image">Prawns</div>
+                    <div class="fish-name">Prawns</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section prices">
+            <div class="badge">Today's Special</div>
+            <h2><i class="fas fa-tag"></i> Market Prices</h2>
+            <ul>
+                <li>Mackerel <span class="price">$9 per lb</span></li>
+                <li>Snapper <span class="price">$14 per lb</span></li>
+                <li>Halibut <span class="price">$20 per lb</span></li>
+                <li>Sardines <span class="price">$6 per lb</span></li>
+                <li>Prawns <span class="price">$16 per lb</span></li>
+            </ul>
+        </div>
+
+        <div class="section contact">
+            <h2><i class="fas fa-map-marker-alt"></i> Visit Us</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-phone"></i></div>
+                    <div>+254 713 744 330</div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <div>email</div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-location-dot"></i></div>
+                    <div>Sabaki </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <div>Open Daily: 8AM - 8PM</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Follow us on social media: <i class="fab fa-whatsapp"></i> <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i></p>
+            <p>© 2025 KARAK. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
